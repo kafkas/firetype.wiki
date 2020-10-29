@@ -107,7 +107,7 @@ type FTFirestoreDescriber<FM extends FTFirestoreModel> = {
 };
 ```
 
-## [FTFirestore\<FM\>](src/firestore/FTFirestore.ts)
+## [FTFirestore\<FM\>](https://github.com/kafkas/firetype/blob/main/packages/client/src/firestore/FTFirestore.ts)
 
 A class that allows you to create an object through which you can read and write to your well-typed documents and collections. You need to create only one `FTFirestore` instance and use it throughout your application.
 
@@ -117,25 +117,55 @@ A class that allows you to create an object through which you can read and write
 
 ### Constructor
 
-```ts
-constructor(describer, app);
-```
+#### `constructor(describer, app)`
 
-#### Parameters
+##### Parameters
 
 1. `describer` _(FTFirestoreDescriber\<FM\>)_: Your Firestore describer.
 2. `app` _(firestore.App.app)_: A Firebase app.
 
+### Properties
+
+#### `.core` _(firestore)_
+
 ### Methods
 
-```ts
-collection(key);
-```
+#### `.collection(key)`
 
-#### Parameters
+##### Parameters
 
 1. `key` _(keyof FM)_: A valid root-level collection key.
 
-#### Returns
+##### Returns
 
 _(FTCollectionReference)_: A reference to the collection with the specified key.
+
+## [FTCollectionReference\<CM\>](https://github.com/kafkas/firetype/blob/main/packages/client/src/firestore/FTCollectionReference.ts)
+
+A reference to a Firestore collection.
+
+### Generic Parameters
+
+1. `CM` _(FTCollectionModel)_: The collection model.
+
+### Properties
+
+#### `.core`
+
+_(firestore.CollectionReference)_
+
+#### `.describer`
+
+_(FTCollectionDescriber\<CM\>)_
+
+### Methods
+
+#### `.doc(uid)`
+
+##### Parameters
+
+1. `uid` _(string)_: The id of the document.
+
+##### Returns
+
+_(FTDocumentReference)_: A reference to the collection with the specified key.
