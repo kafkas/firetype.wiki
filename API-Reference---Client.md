@@ -42,3 +42,15 @@ interface FTFirestoreModel {
   [collectionKey: string]: FTCollectionModel;
 }
 ```
+
+### [FTFirestore](src/firestore/FTFirestore.ts)
+
+Allows you to create an object through which you can read and write to your well-typed documents and collections. You need to create only one `FTFirestore` instance and use it throughout your application.
+
+```ts
+constructor(describer, app)
+```
+
+```ts
+collection(key)
+```
