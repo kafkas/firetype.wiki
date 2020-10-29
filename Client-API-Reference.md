@@ -1,8 +1,8 @@
-### [FTCollectionModel](https://github.com/kafkas/firetype/blob/main/packages/core/src/FTCollectionModel.ts)
+## [FTCollectionModel](https://github.com/kafkas/firetype/blob/main/packages/core/src/FTCollectionModel.ts)
 
-Represents the data model for a specific collection and its subcollections. You don't need to import `FTCollectionModel` and use it in your code. Instead you need to make sure that your collection models have the same shape as `FTCollectionModel`.
+Represents the data model for a specific collection and its subcollections. You don't need to import `FTCollectionModel` and use it in your code. Instead, you need to make sure that your collection models have the same shape as `FTCollectionModel`.
 
-#### Properties:
+### Properties:
 
 - `model`: Contains the raw and processed models.
   - `raw`: The shape of the documents belonging to this collection.
@@ -10,7 +10,7 @@ Represents the data model for a specific collection and its subcollections. You 
 - `readonlyFields` (optional): An object type whose keys are the field names in the raw model that are read-only for clients and values are `true`. You can mark fields as read-only in Firestore Security rules. Since the Admin SDK bypasses security rules this field has no effect when used with `@firetype/server`.
 - `sub` (optional): Contains the collection models for all subcollections keyed by their actual keys on Firestore.
 
-#### Definition:
+### Definition:
 
 ```ts
 interface FTCollectionModel {
@@ -27,15 +27,15 @@ interface FTCollectionModel {
 }
 ```
 
-### [FTFirestoreModel](https://github.com/kafkas/firetype/blob/main/packages/core/src/FTFirestoreModel.ts)
+## [FTFirestoreModel](https://github.com/kafkas/firetype/blob/main/packages/core/src/FTFirestoreModel.ts)
 
-Represents the data model for the entire Firestore database. As with `FTCollectionModel` you don't need to import `FTFirestoreModel` and use it in your code. Instead you need to make sure that your Firestore model has the same shape as `FTFirestoreModel`.
+Represents the data model for the entire Firestore database. As with `FTCollectionModel` you don't need to import `FTFirestoreModel` and use it in your code. Instead, you need to make sure that your Firestore model has the same shape as `FTFirestoreModel`.
 
-#### Properties:
+### Properties:
 
-A key for each collection at the root level, with each key mapped to a `FTCollectionModel`.
+A key for each collection at the root level, with each key mapped to an `FTCollectionModel`.
 
-#### Definition:
+### Definition:
 
 ```ts
 interface FTFirestoreModel {
@@ -43,26 +43,26 @@ interface FTFirestoreModel {
 }
 ```
 
-### [FTCollectionDescriber\<CM\>](https://github.com/kafkas/firetype/blob/main/packages/client/src/FTCollectionDescriber.ts)
+## [FTCollectionDescriber\<CM\>](https://github.com/kafkas/firetype/blob/main/packages/client/src/FTCollectionDescriber.ts)
 
 A generic interface that represents the shape of a describer for a specific collection.
 
-#### Generic Parameters
+### Generic Parameters
 
 1. `CM` _(FTCollectionModel)_: The model of the collection to which this describer belongs.
 
-#### Properties:
+### Properties:
 
 - `converter`: Contains the converters to and from Firestore.
 
   - `fromFirestore`: A function that processes document snapshot data and produces a model object.
 
-    ##### Arguments:
+    #### Arguments:
 
     1. `snapshot` _(firestore.QueryDocumentSnapshot\<RawModel\>)_: Contains data read from a document in your Firestore database as part of a query.
     2. `options` _(firestore.SnapshotOptions)_: Options that configure how data is retrieved from a DocumentSnapshot.
 
-    ##### Returns:
+    #### Returns:
 
     _(ProcessedModel)_: A processed model object that you will use in your application.
 
@@ -70,36 +70,36 @@ A generic interface that represents the shape of a describer for a specific coll
 
     - `set`: A function that converts a processed model object into a raw object containing legal values that can be sent to Firestore.
 
-      ##### Arguments:
+      #### Arguments:
 
       1. `processed` _(ProcessedModel)_: A processed object.
 
-      ##### Returns:
+      #### Returns:
 
       _(LegalOutgoingSetData\<CM\>)_: An object containing legal values that can be sent to Firestore without altering the original field types. This is not necessarily identical to your raw model because it may contain values such as _FTFieldValueServerTimestamp_ which can be added to _firestore.Timestamp_ fields or _FTFieldValueArrayUnion\<string\>_ which can be added to _string[]_ fields.
 
     - `setMerge`: A function that converts a processed model object into a raw object containing legal values that can be sent to Firestore.
 
-      ##### Arguments:
+      #### Arguments:
 
       1. `processed` _(Partial\<ProcessedModel\>)_: A partial processed object.
       2. `options` _(firestore.SetOptions)_: An options object that configures the behavior of set() calls.
 
-      ##### Returns:
+      #### Returns:
 
       _(LegalOutgoingUpdateData\<CM\>)_: An object containing legal values that can be sent to Firestore without altering the original field types. This is not necessarily identical to your raw model because it may contain values such as _FTFieldValueServerTimestamp_ which can be added to _firestore.Timestamp_ fields or _FTFieldValueDelete_ which can be added to optionals fields.
 
 - `sub` (optional): Contains the collection describers for all subcollections keyed by their actual keys on Firestore.
 
-### [FTFirestoreDescriber](https://github.com/kafkas/firetype/blob/main/packages/client/src/FTFirestoreDescriber.ts)
+## [FTFirestoreDescriber](https://github.com/kafkas/firetype/blob/main/packages/client/src/FTFirestoreDescriber.ts)
 
 Represents the shape of the describer for the entire Firestore database. The describer should be created once and cached for later use.
 
-### [FTFirestore](src/firestore/FTFirestore.ts)
+## [FTFirestore](src/firestore/FTFirestore.ts)
 
 Allows you to create an object through which you can read and write to your well-typed documents and collections. You need to create only one `FTFirestore` instance and use it throughout your application.
 
-#### Constructor
+### Constructor
 
 ```ts
 constructor(describer, app);
