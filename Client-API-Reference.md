@@ -1,4 +1,4 @@
-### [FTCollectionModel](../core/src/FTCollectionModel.ts)
+### [FTCollectionModel](https://github.com/kafkas/firetype/blob/main/packages/core/src/FTCollectionModel.ts)
 
 Represents the data model for a specific collection and its subcollections. You don't need to import `FTCollectionModel` and use it in your code. Instead you need to make sure that your collection models have the same shape as `FTCollectionModel`.
 
@@ -27,7 +27,7 @@ interface FTCollectionModel {
 }
 ```
 
-### [FTFirestoreModel](../core/src/FTFirestoreModel.ts)
+### [FTFirestoreModel](https://github.com/kafkas/firetype/blob/main/packages/core/src/FTFirestoreModel.ts)
 
 Represents the data model for the entire Firestore database. As with `FTCollectionModel` you don't need to import `FTFirestoreModel` and use it in your code. Instead you need to make sure that your Firestore model has the same shape as `FTFirestoreModel`.
 
@@ -43,14 +43,68 @@ interface FTFirestoreModel {
 }
 ```
 
+### [FTCollectionDescriber\<CM\>](https://github.com/kafkas/firetype/blob/main/packages/client/src/FTCollectionDescriber.ts)
+
+A generic interface that represents the shape of a describer for a specific collection.
+
+#### Generic Parameters
+
+1. `CM` _(FTCollectionModel)_: The model of the collection to which this describer belongs.
+
+#### Properties:
+
+- `converter`: Contains the converters to and from Firestore.
+
+  - `fromFirestore`: A function that processes document snapshot data and produces a model object.
+
+    ##### Arguments:
+
+    1. `snapshot` _(firestore.QueryDocumentSnapshot\<RawModel\>)_: Contains data read from a document in your Firestore database as part of a query.
+    2. `options` _(firestore.SnapshotOptions)_: Options that configure how data is retrieved from a DocumentSnapshot.
+
+    ##### Returns:
+
+    _(ProcessedModel)_: A processed model object that you will use in your application.
+
+  - `toFirestore`: Contains 2 converters to be used in `set()` and `setMerge()` methods.
+
+    - `set`: A function that converts a processed model object into a raw object containing legal values that can be sent to Firestore.
+
+      ##### Arguments:
+
+      1. `processed` _(ProcessedModel)_: A processed object.
+
+      ##### Returns:
+
+      _(LegalOutgoingSetData\<CM\>)_: An object containing legal values that can be sent to Firestore without altering the original field types. This is not necessarily identical to your raw model because it may contain values such as _FTFieldValueServerTimestamp_ which can be added to _firestore.Timestamp_ fields or _FTFieldValueArrayUnion\<string\>_ which can be added to _string[]_ fields.
+
+    - `setMerge`: A function that converts a processed model object into a raw object containing legal values that can be sent to Firestore.
+
+      ##### Arguments:
+
+      1. `processed` _(Partial\<ProcessedModel\>)_: A partial processed object.
+      2. `options` _(firestore.SetOptions)_: An options object that configures the behavior of set() calls.
+
+      ##### Returns:
+
+      _(LegalOutgoingUpdateData\<CM\>)_: An object containing legal values that can be sent to Firestore without altering the original field types. This is not necessarily identical to your raw model because it may contain values such as _FTFieldValueServerTimestamp_ which can be added to _firestore.Timestamp_ fields or _FTFieldValueDelete_ which can be added to optionals fields.
+
+- `sub` (optional): Contains the collection describers for all subcollections keyed by their actual keys on Firestore.
+
+### [FTFirestoreDescriber](https://github.com/kafkas/firetype/blob/main/packages/client/src/FTFirestoreDescriber.ts)
+
+Represents the shape of the describer for the entire Firestore database. The describer should be created once and cached for later use.
+
 ### [FTFirestore](src/firestore/FTFirestore.ts)
 
 Allows you to create an object through which you can read and write to your well-typed documents and collections. You need to create only one `FTFirestore` instance and use it throughout your application.
 
+#### Constructor
+
 ```ts
-constructor(describer, app)
+constructor(describer, app);
 ```
 
 ```ts
-collection(key)
+collection(key);
 ```
