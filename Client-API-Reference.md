@@ -91,13 +91,29 @@ A generic interface that represents the shape of a describer for a specific coll
 
 - `sub` (optional): Contains the collection describers for all subcollections keyed by their actual keys on Firestore.
 
-## [FTFirestoreDescriber](https://github.com/kafkas/firetype/blob/main/packages/client/src/FTFirestoreDescriber.ts)
+## [FTFirestoreDescriber\<FM\>](https://github.com/kafkas/firetype/blob/main/packages/client/src/FTFirestoreDescriber.ts)
 
 Represents the shape of the describer for the entire Firestore database. The describer should be created once and cached for later use.
 
-## [FTFirestore](src/firestore/FTFirestore.ts)
+### Generic Parameters
 
-Allows you to create an object through which you can read and write to your well-typed documents and collections. You need to create only one `FTFirestore` instance and use it throughout your application.
+1. `FM` _(FTFirestoreModel)_: The model of the collection to which this describer belongs.
+
+### Definition
+
+```ts
+type FTFirestoreDescriber<FM extends FTFirestoreModel> = {
+  [K in keyof FM]: FTCollectionDescriber<FM[K]>;
+};
+```
+
+## [FTFirestore\<FM\>](src/firestore/FTFirestore.ts)
+
+A class that allows you to create an object through which you can read and write to your well-typed documents and collections. You need to create only one `FTFirestore` instance and use it throughout your application.
+
+### Generic Parameters
+
+1. `FM` _(FTFirestoreModel)_: The model of the collection to which this describer belongs.
 
 ### Constructor
 
@@ -105,6 +121,21 @@ Allows you to create an object through which you can read and write to your well
 constructor(describer, app);
 ```
 
+#### Parameters
+
+1. `describer` _(FTFirestoreDescriber\<FM\>)_: Your Firestore describer.
+2. `app` _(firestore.App.app)_: A Firebase app.
+
+### Methods
+
 ```ts
 collection(key);
 ```
+
+#### Parameters
+
+1. `key` _(keyof FM)_: A valid root-level collection key.
+
+#### Returns
+
+_(FTCollectionReference)_: A reference to the collection with the specified key.
