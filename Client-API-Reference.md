@@ -178,7 +178,7 @@ A strictly typed version of the `where()` query. Use this for simple queries whe
 
 ##### Arguments
 
-1. `field` _(keyof RawModel')_: A field in the raw model.
+1. `field` _(keyof RawModel)_: A field in the raw model.
 2. `opStr` _(firestore.WhereFilterOp)_: Filter condition.
 3. `value` _(depends on `field` and `opStr`)_: The value for comparison. Its type is derived from the raw model, `field` and `opStr`.
 
