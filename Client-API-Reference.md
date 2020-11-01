@@ -128,9 +128,13 @@ A class that allows you to create an object through which you can read and write
 
 #### `.core` _(firestore)_
 
+The Firestore container. Note that this is different from a Firestore instance.
+
 ### Methods
 
 #### `.collection(key)`
+
+Creates a reference to a collection with the specified `key`.
 
 ##### Arguments
 
@@ -150,13 +154,13 @@ A reference to a Firestore collection.
 
 ### Properties
 
-#### `.core`
+#### `.core` _(firestore.CollectionReference)_
 
-_(firestore.CollectionReference)_
+The underlying Firebase object.
 
-#### `.describer`
+#### `.describer` _(FTCollectionDescriber)_
 
-_(FTCollectionDescriber\<CM\>)_
+The describer for this collection.
 
 ### Methods
 
@@ -188,6 +192,8 @@ _(firestore.Query\<ProcessedModel\>)_: A Firestore reference to the collection w
 
 #### `.doc(uid)`
 
+Creates a reference to a document with the specified `uid`.
+
 ##### Arguments
 
 1. `uid` _(string)_: The id of the document.
@@ -212,7 +218,7 @@ The underlying Firebase object.
 
 #### `.describer` _(FTCollectionDescriber)_
 
-The describer for this collection.
+The describer for the collection to which this document belongs.
 
 ### Methods
 
@@ -242,7 +248,7 @@ _(Promise\<void\>)_
 
 #### `.collection(key)`
 
-Creates a reference to a specified subcollection.
+Creates a reference to a subcollection with the specified `key`.
 
 ##### Arguments
 
