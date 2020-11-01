@@ -119,7 +119,7 @@ A class that allows you to create an object through which you can read and write
 
 #### `constructor(describer, app)`
 
-##### Parameters
+##### Arguments
 
 1. `describer` _(FTFirestoreDescriber\<FM\>)_: Your Firestore describer.
 2. `app` _(firestore.App.app)_: A Firebase app.
@@ -132,7 +132,7 @@ A class that allows you to create an object through which you can read and write
 
 #### `.collection(key)`
 
-##### Parameters
+##### Arguments
 
 1. `key` _(keyof FM)_: A valid root-level collection key.
 
@@ -160,12 +160,94 @@ _(FTCollectionDescriber\<CM\>)_
 
 ### Methods
 
+#### `.coreWithConverter(toFirestoreConverterType)`
+
+Applies one of the 2 converters provided in the describer to this collection.
+
+##### Arguments
+
+1. `toFirestoreConverterType` _('set' | 'setMerge')_: The key of the converter in `toFirestore` object in the describer.
+
+##### Returns
+
+_(firestore.CollectionReference)_: A Firestore reference to the collection to which a specified converter is applied.
+
+#### `.where(field, opStr, value)`:
+
+A strictly typed version of the `where()` query. Use this for simple queries where you query fields at the root level. If you need to use `FieldPath` or some other complex query with nested fields, use a raw query instead.
+
+##### Arguments
+
+1. `field` _(keyof RawModel')_: A field in the raw model.
+2. `opStr` _(firestore.WhereFilterOp)_: Filter condition.
+3. `value` _(depends on `field` and `opStr`)_: The value for comparison. Its type is derived from the raw model, `field` and `opStr`.
+
+##### Returns
+
+_(firestore.Query\<ProcessedModel\>)_: A Firestore reference to the collection with the specified key.
+
 #### `.doc(uid)`
 
-##### Parameters
+##### Arguments
 
 1. `uid` _(string)_: The id of the document.
 
 ##### Returns
 
 _(FTDocumentReference)_: A reference to the collection with the specified key.
+
+## [FTDocumentReference\<CM\>](https://github.com/kafkas/firetype/blob/main/packages/client/src/firestore/FTDocumentReference.ts)
+
+A reference to a Firestore document.
+
+### Generic Parameters
+
+1. `CM` _(FTCollectionModel)_: The collection model.
+
+### Properties
+
+#### `.core` _(firestore.CollectionReference)_
+
+The underlying Firebase object.
+
+#### `.describer` _(FTCollectionDescriber)_
+
+The describer for this collection.
+
+### Methods
+
+#### `.set(data)`
+
+Writes to this document. This is equivalent to `.set(data)` (without merge) in the underlying Firebase object, i.e. the document will be set exactly to `data`.
+
+##### Arguments
+
+1. `data` _(ProcessedModel)_: An object that contains the data and conforms to your processed model.
+
+##### Returns
+
+_(Promise\<void\>)_
+
+#### `.setMerge(data)`
+
+Writes to this document. This is equivalent to `set(data, { merge: true })` in the underlying Firebase object. To provide `mergeFields` option you must escape to core.
+
+##### Arguments
+
+1. `data` _(Partial\<ProcessedModel\>)_: An object that contains the data. Must be an object that partially conforms to (i.e. is a subset of) your processed model.
+
+##### Returns
+
+_(Promise\<void\>)_
+
+#### `.collection(key)`
+
+Creates a reference to a specified subcollection.
+
+##### Arguments
+
+1. `uid` _(string)_: The id of the document.
+
+##### Returns
+
+_(FTCollectionReference)_: A reference to the collection with the specified key.
